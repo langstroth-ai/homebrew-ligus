@@ -5,28 +5,48 @@ class Ligus < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.4.1/ligus-aarch64-apple-darwin"
-      sha256 "76b86ab6ae0d8dd808a6f542a0c73222c007dac350613a9413666dcf968d6c4c"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.5.0/ligus-aarch64-apple-darwin"
+      sha256 "0d3673a2037aadd7da9c53f389ca91a5ff2c0aea665b4af8986169c8bd4c80c0"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.4.1/ligus-x86_64-apple-darwin"
-      sha256 "40684c5d17c8bb170727e37bb04eef3790fab86b9a55174a282cc5dc69e5f6ea"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.5.0/ligus-x86_64-apple-darwin"
+      sha256 "cc845a690c1aaeb3f0c3400d8ac890e958b6295ae0805db8429b0b99b85bd5c6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.4.1/ligus-aarch64-unknown-linux-musl"
-      sha256 "272114b7a890a2da6e8f4853b629f16a070f95f952944ec71007ae2b5f25d41f"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.5.0/ligus-aarch64-unknown-linux-musl"
+      sha256 "952ae2625f6ef5155e54c549a96c2c09000869a6d3737fecdee26cafa4a8fba1"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.4.1/ligus-x86_64-unknown-linux-musl"
-      sha256 "8ac88f0cb6851ec3a51d99d9b3cfc7c36052afbf86a5d9ccf5c380fd1907ea7c"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.5.0/ligus-x86_64-unknown-linux-musl"
+      sha256 "b8a0ecf3ad5792bb291d5f7e39c5f0f987761c74cd755bdbdb5f0416601656b9"
     end
   end
 
   def install
     bin.install Dir["ligus-*"].first => "ligus"
+  end
+
+  # brew services start ligus: ligus serve with the env file
+  # deploy/local/ligus-local configure writes (the box's data dir and
+  # settings). Without it, it logs why and stops. One data dir is one
+  # process: use this or ligus-local start, not both.
+  service do
+    run ["/bin/sh", "-c", [
+      "f=\"${XDG_CONFIG_HOME:-$HOME/.config}/ligus-serve/ligus-serve.env\"",
+      "if [ ! -f \"$f\" ]; then echo \"ligus serve: no $f (run deploy/local/ligus-local configure --role serve)\" >&2; exit 0; fi",
+      "set -a; . \"$f\"; set +a",
+      "if [ -z \"${LIGUS_DATA_DIR:-}\" ]; then echo \"ligus serve: $f sets no LIGUS_DATA_DIR\" >&2; exit 0; fi",
+      "PATH=\"$HOME/.local/bin:$PATH\"",
+      "cd \"$LIGUS_DATA_DIR\" || exit 1",
+      "exec \"#{opt_bin}/ligus\" serve",
+    ].join("; ")]
+    environment_variables PATH: std_service_path_env
+    keep_alive successful_exit: false
+    log_path var/"log/ligus-serve.log"
+    error_log_path var/"log/ligus-serve.log"
   end
 
   test do
