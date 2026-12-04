@@ -1,28 +1,28 @@
 class Lt < Formula
   desc "Full Ligus client in the terminal (Ligus is short for ligustica)"
   homepage "https://github.com/langstroth-ai/ligus-term"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.6.0/lt-aarch64-apple-darwin"
-      sha256 "aeb9e4f82e9605d47f03223fa0ec269f0088038ce0fd143a9d061b6d6192af89"
+      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.7.0/lt-aarch64-apple-darwin"
+      sha256 "6667b7cfd7dd2f51130b595b4f69296af92a00142d1b7b2b1c96e30e9e8ca020"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.6.0/lt-x86_64-apple-darwin"
-      sha256 "bf7fad9f98b0e98469540f1a7fc0db1026610263fbe2ff06814e6fc6c522be73"
+      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.7.0/lt-x86_64-apple-darwin"
+      sha256 "30dbab7f90bba434c8066f8c44e3e02b566f5787f7dc513b1a7c810a1d3bef81"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.6.0/lt-aarch64-unknown-linux-musl"
-      sha256 "8dde32df46293dc693e640806f8cd823233af699b8201f2c2abf1ff036695864"
+      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.7.0/lt-aarch64-unknown-linux-musl"
+      sha256 "ed8bd384bafb7678a46b884e8bc1f4060893e303ab14d930e05918629707ba3e"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.6.0/lt-x86_64-unknown-linux-musl"
-      sha256 "36e367a683ef5fd86aff9fc9b3c87b01359ce59be8037df2257d2775c44180c7"
+      url "https://github.com/langstroth-ai/ligus-term/releases/download/v0.7.0/lt-x86_64-unknown-linux-musl"
+      sha256 "3ef151dce52e067a3874f78a7be9c90b2fa40f634d8800b741d7f07b8e7d868d"
     end
   end
 
