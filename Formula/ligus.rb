@@ -5,23 +5,23 @@ class Ligus < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.7.0/ligus-aarch64-apple-darwin"
-      sha256 "90733b9941bc0c4d4c9b9195b80c57b91571be412107c2261d67e6a08ce6702a"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.8.0/ligus-aarch64-apple-darwin"
+      sha256 "732a70af57d8d65f4c790b795a55cbcbba1f4af2217b4e55fa2b036dfcedaddc"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.7.0/ligus-x86_64-apple-darwin"
-      sha256 "91f8cd4ae7e3fe3a3d396f187868bede8f8edd89e41409fdf87fc27c1fdab728"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.8.0/ligus-x86_64-apple-darwin"
+      sha256 "92f8b3d9202a66d7b5f4c3f7583f0d1e095b84b3085140d227b74c5abe9da69e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.7.0/ligus-aarch64-unknown-linux-musl"
-      sha256 "f1cd593f9afe7d2c7d325669ec15b15906bc82abb6afe07316817e5e3c376d2a"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.8.0/ligus-aarch64-unknown-linux-musl"
+      sha256 "60eef4af032532bbd754aad1aa18e08049f2d8398377d4b66444ead4a6de7133"
     end
     on_intel do
-      url "https://github.com/langstroth-ai/ligus/releases/download/v0.7.0/ligus-x86_64-unknown-linux-musl"
-      sha256 "03060335f54b763e98036790f16ad0640de5e8bf0e1d6cb410f8d70c931c8323"
+      url "https://github.com/langstroth-ai/ligus/releases/download/v0.8.0/ligus-x86_64-unknown-linux-musl"
+      sha256 "8856a71e616b6f88e228b217531cbf52d4aab345501529efa7d5e8e7cd68bc35"
     end
   end
 
