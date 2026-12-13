@@ -2,8 +2,8 @@ cask "ligus-app" do
   # Apple Silicon only: the desktop app ships an aarch64 DMG (no Intel build).
   # TODO(release): placeholder until Ligus v0.1.0 is published. The
   # update-cask workflow rewrites version and replaces the sha256.
-  version "0.8.1"
-  sha256 "b304373bde2a31d71af362aa1dac5618e2084546468bc4ffab5d77098f71fe05" # TODO(release)
+  version "0.8.2"
+  sha256 "ef924b634bb7bf1e95d09952a7e5b8b4b0f04f148b2229dbe4c42654ca194de9" # TODO(release)
 
   url "https://github.com/langstroth-ai/ligus/releases/download/v#{version}/Ligus_#{version}_aarch64.dmg"
   name "Ligus"
